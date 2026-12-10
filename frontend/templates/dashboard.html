@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}MY WORKSPACE — Trustvault{% endblock %}
+{% block content %}
+<header class="pagehead">
+  <div>
+    <p class="eyebrow">YOUR PRIVATE WORKSPACE</p>
+    <h1>My documents</h1>
+    <p class="muted">Signed in as {{ current_user.email }}</p>
+  </div>
+</header>
+
+<section class="workspace-stats" aria-label="Workspace overview">
+  <article class="stat-card"><span class="stat-icon" aria-hidden="true">▣</span><div><b>{{ owned|length }}</b><small>Owned documents</small></div></article>
+  <article class="stat-card"><span class="stat-icon shared-icon" aria-hidden="true">⌁</span><div><b>{{ received|length }}</b><small>Shared with me</small></div></article>
+</section>
+
+<section class="panel upload-panel" data-reveal>
+  <div class="upload-heading"><div><p class="eyebrow">ADD TO YOUR VAULT</p><h2>Upload a document</h2></div><span class="upload-lock" aria-hidden="true">◈</span></div>
+  <form class="upload-form" method="post" action="/upload" enctype="multipart/form-data" data-upload-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="dropzone" data-dropzone data-state="empty" for="upload-file">
+      <input
+        class="file-input"
+        data-upload-input
+        data-max-bytes="{{ max_upload_bytes }}"
+        id="upload-file"
+        type="file"
+        name="file"
+        accept=".pdf,.txt,.png,.jpg,.jpeg,.docx,.xlsx,.pptx"
+        required
+        aria-describedby="upload-summary"
+      >
+      <span class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false">
+          <path d="M24 31V8m0 0-8 8m8-8 8 8"></path>
+          <path d="M11 27v10a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3V27"></path>
+        </svg>
+      </span>
+      <span class="drop-copy">
+        <strong data-drop-title>Drop a file here</strong>
+        <span data-drop-hint>or <b>browse your device</b></span>
+      </span>
+      <span class="drop-format">PDF · DOCX · XLSX · PPTX · PNG · JPG · TXT</span>
+      <span class="drop-limit">MAX 15 MB</span>
+      <span class="drop-spark drop-spark-one" aria-hidden="true"></span>
+      <span class="drop-spark drop-spark-two" aria-hidden="true"></span>
+    </label>
+    <div class="upload-footer">
+      <p class="muted upload-summary" id="upload-summary" data-upload-summary aria-live="polite">Your file stays private until you choose to share it.</p>
+      <button class="btn upload-submit" type="submit"><span>Upload privately</span><span aria-hidden="true">↗</span></button>
+    </div>
+  </form>
+</section>
+
+<div class="section-title"><div><p class="eyebrow">YOUR FILES</p><h2>Owned by me</h2></div></div>
+{% for d in owned %}
+  <section class="doc" data-reveal>
+    <div class="doc-info">
+      <span class="document-icon" aria-hidden="true">▤</span>
+      <div><b>{{ d.original_name }}</b><small>{{ d.created_at }} · {{ d.size }} bytes</small><a href="/documents/{{ d.id }}/audit">View audit trail</a></div>
+    </div>
+    <div class="actions">
+      <a class="btn small secondary" href="/documents/{{ d.id }}/view">Open</a>
+      <a class="btn small secondary" href="/documents/{{ d.id }}/download">Download</a>
+      <form method="post" action="/documents/{{ d.id }}/share">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="email" type="email" placeholder="Existing user's email" aria-label="Email of user to share with" required>
+        <select name="permission" aria-label="Share permission"><option value="view">View only</option><option value="download">Can download</option></select>
+        <button class="btn small">Share</button>
+      </form>
+      <form method="post" action="/documents/{{ d.id }}/delete" onsubmit="return confirm('Delete this document?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="danger small">Delete</button>
+      </form>
+    </div>
+    {% for s in d.shares %}
+      <div class="shareline">{{ s.recipient.email }} · {{ s.permission }} · {{ 'Active' if s.active else 'Revoked' }}
+        {% if s.active %}
+          <form class="inline" method="post" action="/documents/{{ d.id }}/revoke/{{ s.user_id }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="link danger-text">Revoke</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </section>
+{% else %}
+  <div class="empty-state" data-reveal><span aria-hidden="true">▤</span><b>Your vault is ready for its first file.</b><p>Upload a document above to start a private workspace.</p></div>
+{% endfor %}
+
+<div class="section-title"><div><p class="eyebrow">COLLABORATION</p><h2>Shared with me</h2></div></div>
+{% for d,s in received %}
+  <section class="doc" data-reveal>
+    <div class="doc-info">
+      <span class="document-icon shared-doc-icon" aria-hidden="true">⌁</span>
+      <div><b>{{ d.original_name }}</b><small>Shared by {{ d.owner.email }} · Permission: {{ s.permission }}</small></div>
+    </div>
+    <div class="actions">
+      <a class="btn small secondary" href="/documents/{{ d.id }}/view">Open</a>
+      {% if s.permission=='download' %}<a class="btn small" href="/documents/{{ d.id }}/download">Download</a>{% endif %}
+    </div>
+  </section>
+{% else %}
+  <p class="empty">No active shares yet. Documents shared with you will appear here.</p>
+{% endfor %}
+{% endblock %}

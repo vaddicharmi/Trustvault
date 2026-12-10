@@ -3,7 +3,7 @@ services:
     name: trustvault
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn 'app:create_app()'
+    startCommand: flask --app backend.app init-db && gunicorn 'backend.app:create_app()'
     envVars:
       - key: SECRET_KEY
         generateValue: true

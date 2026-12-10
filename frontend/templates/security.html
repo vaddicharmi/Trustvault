@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}SECURITY — Trustvault{% endblock %}
+{% block content %}
+<header class="page-hero" data-reveal>
+  <p class="eyebrow">SECURITY, EXPLAINED</p>
+  <h1>Know what the safeguards do — and where they stop.</h1>
+  <p class="lead">TrustVault is a project starter for controlled document sharing. Here is how its current protections work.</p>
+</header>
+
+<section class="security-cards" aria-label="Security controls">
+  <article class="security-detail" data-reveal>
+    <span class="security-number">01</span>
+    <div><h2>Authorization on each request</h2><p>Document access is checked on the server. An authenticated user must own the document, be an administrator, or have an active share with the required permission.</p></div>
+  </article>
+  <article class="security-detail" data-reveal>
+    <span class="security-number">02</span>
+    <div><h2>View and download are distinct</h2><p>A view-only share does not grant the download route. The permission is checked again when a document is requested.</p></div>
+  </article>
+  <article class="security-detail" data-reveal>
+    <span class="security-number">03</span>
+    <div><h2>Shares can be revoked</h2><p>Revoking a share updates its active status. Later requests no longer pass the active-share authorization check.</p></div>
+  </article>
+  <article class="security-detail" data-reveal>
+    <span class="security-number">04</span>
+    <div><h2>Events are linked in an audit chain</h2><p>Audit entries include a keyed HMAC-SHA256 digest that links each entry to the previous one. An operator can run the audit verification command.</p></div>
+  </article>
+</section>
+
+<aside class="notice-card" data-reveal>
+  <h2>Important limits</h2>
+  <p>This starter is not a certified production document vault. View-only access cannot prevent screenshots, photography, or copying of displayed content. The application-level append-only guard does not prevent a database administrator from altering the database. Before storing sensitive real-world documents, configure strong independent secrets, HTTPS, secure cookies, reliable backups, and appropriate operational controls.</p>
+  <a class="text-link" href="{{ url_for('index') }}">Return to overview <span aria-hidden="true">→</span></a>
+</aside>
+{% endblock %}

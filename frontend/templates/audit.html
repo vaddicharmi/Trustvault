@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}AUDIT TRAIL — Trustvault{% endblock %}
+{% block content %}
+<header class="page-hero">
+  <p class="eyebrow">SECURITY RECORD</p>
+  <h1>Audit trail</h1>
+  {% if doc %}
+    <p class="lead">{{ doc.original_name }}</p>
+  {% else %}
+    <p class="lead">Review recorded activity across the workspace.</p>
+  {% endif %}
+</header>
+
+<section class="panel">
+  <p class="muted">
+    Entries are append-only within the application. Each entry links to the
+    previous entry using an HMAC-SHA256 digest.
+  </p>
+
+  {% for row in rows %}
+    <article class="audit">
+      <b>#{{ row.id }} · {{ row.action|upper }}</b>
+      <small>
+        Actor ID: {{ row.actor_id }}
+        · Document: {{ row.document_id or '—' }}
+        · {{ row.timestamp }}
+      </small>
+      <code>{{ row.entry_hash }}</code>
+    </article>
+  {% else %}
+    <p class="empty">No audit entries.</p>
+  {% endfor %}
+</section>
+{% endblock %}

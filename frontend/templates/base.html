@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private document workspace with clear sharing permissions and a verifiable security history.">
+  <meta name="theme-color" content="#f3f5ef">
+  <title>{% block title %}Trustvault — YOUR DOCUMENTS, YOUR CONTROL{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='7') }}">
+  <script src="{{ url_for('static', filename='interactions.js', v='4') }}" defer></script>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" focusable="false">
+          <path d="M16 2.5 28 9.4v13.2L16 29.5 4 22.6V9.4z"></path>
+          <path d="m16 8 7 8-7 8-7-8z"></path>
+        </svg>
+      </span>
+      <span class="brand-name">Trustvault<span class="brand-period">.</span></span>
+    </a>
+    <div>
+      <a href="{{ url_for('public_pages.features') }}">Features</a>
+      <a href="{{ url_for('public_pages.security') }}">Security</a>
+      {% if current_user.is_authenticated %}
+        <a href="/dashboard">Dashboard</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        {% if current_user.role == 'admin' %}<a href="/admin/audit">Admin audit</a>{% endif %}
+        <form class="inline" method="post" action="/logout">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="link">Log out</button>
+        </form>
+      {% else %}
+        <a href="/login">Log in</a>
+        <a href="/register">Create account</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main>
+    {% with messages=get_flashed_messages(with_categories=true) %}
+      {% for category,message in messages %}<p class="flash {{ category }}">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <span class="footer-brand">Trustvault.</span>
+    <span>Private by default</span>
+    <span>Server-enforced access</span>
+  </footer>
+</body>
+</html>

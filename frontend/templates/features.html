@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}FEATURES — Trustvault{% endblock %}
+{% block content %}
+<header class="page-hero" data-reveal>
+  <p class="eyebrow">FEATURES</p>
+  <h1>Sharing that stays in your hands.</h1>
+  <p class="lead">A focused set of tools for storing documents, choosing who can access them, and reviewing what happened.</p>
+</header>
+
+<section class="feature-grid" aria-label="TrustVault features">
+  <article class="detail-card" data-reveal>
+    <span class="feature-icon" aria-hidden="true">▣</span>
+    <h2>Private file storage</h2>
+    <p>Uploaded files are stored outside the public web directory. The application serves them only after checking who is requesting access.</p>
+    <span class="detail-tag">Private by default</span>
+  </article>
+  <article class="detail-card" data-reveal>
+    <span class="feature-icon" aria-hidden="true">⌁</span>
+    <h2>Permission choices</h2>
+    <p>Share a document with an existing TrustVault account. Choose view-only access or permit both viewing and downloading.</p>
+    <span class="detail-tag">View or download</span>
+  </article>
+  <article class="detail-card" data-reveal>
+    <span class="feature-icon" aria-hidden="true">⟲</span>
+    <h2>Revocation controls</h2>
+    <p>Owners can revoke an active share from the dashboard. Subsequent requests are checked against the current share status.</p>
+    <span class="detail-tag">Owner controlled</span>
+  </article>
+  <article class="detail-card" data-reveal>
+    <span class="feature-icon" aria-hidden="true">≋</span>
+    <h2>Activity history</h2>
+    <p>Important events such as uploads, shares, revocations and document access are added to the audit history.</p>
+    <span class="detail-tag">HMAC-linked entries</span>
+  </article>
+  <article class="detail-card" data-reveal>
+    <span class="feature-icon" aria-hidden="true">⬡</span>
+    <h2>Useful file limits</h2>
+    <p>Uploads are limited to supported document and image formats and a maximum file size of 15 MB.</p>
+    <span class="detail-tag">Up to 15 MB</span>
+  </article>
+  <article class="detail-card" data-reveal>
+    <span class="feature-icon" aria-hidden="true">◎</span>
+    <h2>Clear account roles</h2>
+    <p>Users manage their own documents. Administrative audit access is reserved for accounts promoted by an operator.</p>
+    <span class="detail-tag">Operator-managed admin</span>
+  </article>
+</section>
+
+<section class="closing-card" data-reveal>
+  <div><strong>Keep control close to the work.</strong><p>Create an account and start with a private workspace.</p></div>
+  <a class="btn" href="{{ url_for('register') }}">Create account <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

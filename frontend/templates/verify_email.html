@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}CONFIRM EMAIL — Trustvault{% endblock %}
+{% block content %}
+<section class="panel narrow" data-reveal>
+  <p class="eyebrow">ONE LAST STEP</p>
+  <h1>Confirm your email</h1>
+  <p class="muted">Confirm this email address to activate your Trustvault account. The link expires in 24 hours.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn full">Confirm email and continue</button>
+  </form>
+</section>
+{% endblock %}

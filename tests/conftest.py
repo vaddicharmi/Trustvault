@@ -1,5 +1,5 @@
 import pytest
-from app import create_app, db
+from backend.app import create_app, db
 @pytest.fixture
 def app(tmp_path):
     app = create_app({"TESTING": True, "WTF_CSRF_ENABLED": False,

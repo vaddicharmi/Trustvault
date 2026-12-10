@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ 'CREATE ACCOUNT' if mode == 'register' else 'LOG IN' }} — Trustvault{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <p class="eyebrow">TRUSTVAULT ACCOUNT</p>
+  <h1>{{ 'Create account' if mode == 'register' else 'Welcome back' }}</h1>
+  <p class="muted">
+    {% if mode == 'register' %}
+      Create an account to start your private document workspace.
+    {% else %}
+      Sign in to manage your documents and shared files.
+    {% endif %}
+  </p>
+
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="email">Email</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+    >
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      name="password"
+      type="password"
+      required
+      minlength="10"
+      autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}"
+    >
+
+    {% if mode == 'login' %}
+      <div class="auth-options">
+        <label class="remember-option" for="remember">
+          <input id="remember" name="remember" type="checkbox">
+          <span>Remember me for 30 days</span>
+        </label>
+        <a href="{{ url_for('forgot_password') }}">Forgot password?</a>
+      </div>
+    {% endif %}
+
+    <button class="btn full">
+      {{ 'Create account' if mode == 'register' else 'Log in' }}
+    </button>
+  </form>
+
+  <p class="muted">
+    {% if mode == 'register' %}
+      Already registered? <a href="{{ url_for('login') }}">Log in</a>
+    {% else %}
+      New here? <a href="{{ url_for('register') }}">Create an account</a>
+      <br>Didn't get a confirmation email? <a href="{{ url_for('resend_verification') }}">Resend it</a>
+    {% endif %}
+  </p>
+</section>
+{% endblock %}

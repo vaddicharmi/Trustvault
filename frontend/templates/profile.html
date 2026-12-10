@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}MY PROFILE — Trustvault{% endblock %}
+{% block content %}
+<header class="profile-hero" data-reveal>
+  <div class="profile-avatar" aria-hidden="true">{{ avatar_initial }}</div>
+  <div class="profile-intro">
+    <p class="eyebrow">YOUR ACCOUNT, YOUR VAULT</p>
+    <h1>Profile</h1>
+    <p>{{ current_user.email }}</p>
+  </div>
+  <span class="profile-role">
+    <span class="status-dot" aria-hidden="true"></span>
+    {{ 'Administrator' if current_user.role == 'admin' else 'Member' }}
+  </span>
+</header>
+
+<section class="profile-stats" aria-label="Your Trustvault overview">
+  <article class="profile-stat" data-profile-stat="owned" data-reveal>
+    <span class="profile-stat-icon" aria-hidden="true">▤</span>
+    <div><b data-profile-value="owned">{{ owned_count }}</b><span>Owned documents</span></div>
+  </article>
+  <article class="profile-stat" data-profile-stat="storage" data-reveal>
+    <span class="profile-stat-icon" aria-hidden="true">◉</span>
+    <div><b data-profile-value="storage">{{ "%.1f"|format(storage_bytes / (1024 * 1024)) }} MB</b><span>Storage in your vault</span></div>
+  </article>
+  <article class="profile-stat" data-profile-stat="outgoing" data-reveal>
+    <span class="profile-stat-icon" aria-hidden="true">↗</span>
+    <div><b data-profile-value="outgoing">{{ active_outgoing_shares }}</b><span>Active shares by you</span></div>
+  </article>
+  <article class="profile-stat" data-profile-stat="incoming" data-reveal>
+    <span class="profile-stat-icon" aria-hidden="true">↙</span>
+    <div><b data-profile-value="incoming">{{ active_incoming_shares }}</b><span>Shared with you</span></div>
+  </article>
+</section>
+
+<section class="profile-columns">
+  <article class="profile-card" data-reveal>
+    <div class="profile-card-heading">
+      <div><p class="eyebrow">ACCOUNT DETAILS</p><h2>Your membership</h2></div>
+      <span class="profile-card-mark" aria-hidden="true">TV</span>
+    </div>
+    <dl class="profile-facts">
+      <div><dt>Email address</dt><dd>{{ current_user.email }}</dd></div>
+      <div><dt>Account type</dt><dd>{{ 'Administrator' if current_user.role == 'admin' else 'Standard member' }}</dd></div>
+      <div><dt>Member since</dt><dd>{{ current_user.created_at.strftime('%B %Y') }}</dd></div>
+    </dl>
+    <a class="btn secondary profile-action" href="{{ url_for('dashboard') }}">Go to my workspace <span aria-hidden="true">→</span></a>
+  </article>
+
+  <article class="profile-card activity-card" data-reveal>
+    <div class="profile-card-heading">
+      <div><p class="eyebrow">YOUR FOOTPRINT</p><h2>Recent activity</h2></div>
+      <span class="activity-pulse" aria-hidden="true"></span>
+    </div>
+    {% for activity in recent_activity %}
+      <div class="profile-activity">
+        <span class="activity-marker" aria-hidden="true"></span>
+        <div>
+          <b>{{ activity.action|replace('_', ' ')|title }}</b>
+          <small>{{ activity.timestamp.strftime('%b %d, %Y · %I:%M %p') }}</small>
+        </div>
+      </div>
+    {% else %}
+      <p class="empty">Your account activity will appear here.</p>
+    {% endfor %}
+  </article>
+</section>
+{% endblock %}
