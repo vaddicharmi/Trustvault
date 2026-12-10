@@ -47,7 +47,7 @@ flask --app backend.app verify-audit
 ```
 
 ## Deployment
-Render blueprint is in `render.yaml`. Create a Render account, connect your private GitHub repo, and deploy the blueprint. Confirm persistent disk is mounted and `COOKIE_SECURE=1`. Set strong independent `SECRET_KEY` and `AUDIT_HMAC_KEY` secrets, and configure the SMTP and `PUBLIC_BASE_URL` environment variables for email confirmation, sign-in notifications, and password recovery. Configure database migrations/backups before real confidential use.
+Render blueprint is in `render.yaml` and uses the free web-service tier without a managed database or persistent disk. This is a public demo only: the local SQLite database and uploaded files are erased when the free service spins down, restarts, or redeploys, and the service may take about a minute to wake after inactivity. Set strong independent `SECRET_KEY` and `AUDIT_HMAC_KEY` secrets, and configure SMTP plus `PUBLIC_BASE_URL` in Render for email confirmation, sign-in notifications, and password recovery. Use paid persistent storage and a managed database before storing important documents.
 
 ## Security notes
 Read [THREATS.md](THREATS.md). This is a project starter, not a certified production document vault. View-only cannot stop screenshots or copies of already displayed content.

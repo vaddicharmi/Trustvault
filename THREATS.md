@@ -28,6 +28,6 @@ The browser is untrusted. Every file operation is authorized in Flask before the
 - ORM immutability is an application-layer control, not protection against direct SQL/database superusers. For stronger guarantees, use database permissions/triggers and an external write-once log.
 - Concurrent audit writers require a database transaction lock/serialization strategy. Use PostgreSQL transactions and lock the audit head row (or a dedicated sequence/lock) before production-scale concurrent writes.
 - Revocation prevents future server requests. It cannot erase a copy already downloaded, a screenshot, browser cache, or content already displayed. “View only” is not DRM.
-- Local SQLite and local disk are for development only. Production needs persistent private storage, backups, TLS, rate limiting, malware scanning, monitoring, and tested restore procedures.
+- The free Render blueprint is a public demo only: local SQLite and uploaded files are lost on spin-down, restart, or redeploy. Production needs persistent private storage, backups, TLS, rate limiting, malware scanning, monitoring, and tested restore procedures.
 - Email confirmation and password recovery require trusted SMTP configuration and a correct `PUBLIC_BASE_URL`; rate limiting and MFA are not implemented.
 - This starter does not implement antivirus scanning or content-disarm/reconstruction.
